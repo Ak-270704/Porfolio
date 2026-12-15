@@ -67,7 +67,7 @@ window.addEventListener("scroll",()=>{
     if(window.scrollY > 50){
 
         navbar.style.background =
-        "rgba(5,8,22,.90)";
+        "rgba(255,255,255,.90)";
 
     }
 
