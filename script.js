@@ -1,87 +1,19 @@
-// =====================================
-// Typing Animation
-// =====================================
-
 const typingText = document.getElementById("typing-text");
-
 if (typingText) {
-
-    const words = [
-        "Full Stack Developer",
-        "MERN Stack Developer",
-        "Frontend Developer",
-        "Machine Learning Enthusiast",
-        "Researcher"
-    ];
-
-    let wordIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-
-
-    function typeEffect(){
-
-        let currentWord = words[wordIndex];
-
-
-        if(!deleting){
-
-            typingText.textContent =
-            currentWord.substring(0,charIndex++);
-
-        }
-
-        else{
-
-            typingText.textContent =
-            currentWord.substring(0,charIndex--);
-
-        }
-
-
-
-        if(!deleting && charIndex === currentWord.length){
-
-            deleting=true;
-
-            setTimeout(typeEffect,1500);
-
-        }
-
-
-        else if(deleting && charIndex===0){
-
-            deleting=false;
-
-            wordIndex++;
-
-            if(wordIndex===words.length){
-                wordIndex=0;
-            }
-
-            setTimeout(typeEffect,400);
-
-        }
-
-
-        else{
-
-            setTimeout(
-                typeEffect,
-                deleting ? 70 : 120
-            );
-
-        }
-
+    const words = ["QA Analyst", "MERN Based Full Stack Developer", "Machine Learning Enthusiast", "Research Author"];
+    let i = 0;
+    function cycleWords(){
+        typingText.style.opacity = 0;
+        setTimeout(() => {
+            typingText.textContent = words[i];
+            typingText.style.opacity = 1;
+            i = (i + 1) % words.length;
+        }, 300);
     }
-
-
-    typeEffect();
-
+    typingText.style.transition = "opacity 0.3s ease";
+    cycleWords();
+    setInterval(cycleWords, 2200);
 }
-
-
-
 // =====================================
 // Scroll Progress Bar
 // =====================================
